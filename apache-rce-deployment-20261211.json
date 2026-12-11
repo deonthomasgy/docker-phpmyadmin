@@ -1,0 +1,89 @@
+{
+  "status": "deployed",
+  "source_commit": "b35a422048fa83ea155d2c204c683095d07aeacc",
+  "cve": "CVE-2026-137827",
+  "image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r1",
+  "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
+  "previous_image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r0@sha256:1ae9e05132deade4afbe4e09d7c2ec5e6c3c26d5c8d2b584f896dc8f43c6298b",
+  "previous_image_id": "sha256:826f35331f330e317520409213c86727284b628f0e49a190d15b2345517358e4",
+  "distribution": "Built once and moved to each host with docker save | docker load. No Docker Hub or registry login was available, so the image has no registry digest: hosts pin the tag and the deploy scripts verified the image ID.",
+  "image_archive_sha256": "14da46bd6903d86c937363cb180ff75875ee3e68705ed6f4bac1c1543762b043",
+  "canary": "mintage-apps-host-1",
+  "deployed_instances": 6,
+  "healthy_instances": 6,
+  "template_compilations": 270,
+  "http_checks_on_disposable_instance": 16,
+  "configuration_checks": "Apache and PHP-FPM passed; HTTP/2 disabled; /etc/apache2 identical to r0",
+  "packages_upgraded": 19,
+  "apache": "2.4.72-1~deb13u1",
+  "production_fixable_rce_remaining": 0,
+  "deployments": [
+    {
+      "host": "mintage-apps-host-1",
+      "image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r1",
+      "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
+      "scannedAt": "2026-12-11T17:08:14.072211562Z",
+      "rce": 0,
+      "fixable_rce_rows": 0
+    },
+    {
+      "host": "mintage-host-1",
+      "image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r1",
+      "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
+      "scannedAt": "2026-12-11T17:11:43.774769572Z",
+      "rce": 0,
+      "fixable_rce_rows": 0
+    },
+    {
+      "host": "mintage-host-2",
+      "image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r1",
+      "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
+      "scannedAt": "2026-12-11T17:14:00.966160288Z",
+      "rce": 0,
+      "fixable_rce_rows": 0
+    },
+    {
+      "host": "mintage-host-3",
+      "image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r1",
+      "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
+      "scannedAt": "2026-12-11T17:16:54.750845821Z",
+      "rce": 0,
+      "fixable_rce_rows": 0
+    },
+    {
+      "host": "mintage-host-6",
+      "image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r1",
+      "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
+      "scannedAt": "2026-12-11T17:20:05.874753357Z",
+      "rce": 0,
+      "fixable_rce_rows": 0
+    },
+    {
+      "host": "mintage-host-7",
+      "image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r1",
+      "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
+      "scannedAt": "2026-12-11T17:22:18.081569548Z",
+      "rce": 0,
+      "fixable_rce_rows": 0
+    }
+  ],
+  "scan_gate": {
+    "scanner": "aquasec/trivy:0.75.0",
+    "counts": {
+      "CRITICAL": 1,
+      "HIGH": 68,
+      "MEDIUM": 122,
+      "LOW": 191,
+      "UNKNOWN": 58
+    },
+    "requested_rce_remaining": [],
+    "findings_with_fixed_versions": 9,
+    "note": "tests/check-scan.py fails on nine Composer advisories that r0 already carries (twig/twig 3.27.0, fixed in 3.31.1; symfony/expression-language 5.4.54, fixed in 5.4.57). They need a dependency update and a full application rebuild with the upstream tests, which this incremental build does not do."
+  },
+  "not_done": [
+    "Publish r1 to Docker Hub and pin it by digest",
+    "Composer dependency update for the nine advisories above",
+    "Full rebuild of the main Dockerfile with the 2.4.72 assertion (verify.sh)"
+  ],
+  "rollback_location": "~/.rce-rollbacks-20261211 and ~/phpmyadmin-security-backups on each host"
+}
