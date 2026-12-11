@@ -15,7 +15,11 @@ import urllib.parse
 import urllib.request
 
 image, name = sys.argv[1:3]
-assert '@sha256:' in image and image.startswith('princeamd/phpmyadmin:')
+# A third argument is the image ID of a build moved here with `docker save | docker load`.
+# Such an image has no registry digest, so it is not pulled and its ID is pinned instead.
+expected_id = sys.argv[3] if len(sys.argv) > 3 else None
+assert image.startswith('princeamd/phpmyadmin:')
+assert '@sha256:' in image or (expected_id or '').startswith('sha256:'), 'Give a digest-pinned image or the ID of a loaded image'
 
 def run(args, **kwargs):
     result = subprocess.run(args, capture_output=True, text=True, **kwargs)
@@ -86,8 +90,10 @@ else:
     assert changed == 1, 'Could not isolate service image line'
     after = ''.join(lines)
 
-run(['docker', 'pull', image], timeout=300)
+if '@sha256:' in image:
+    run(['docker', 'pull', image], timeout=300)
 target = inspect(image)['Id']
+assert expected_id is None or target == expected_id, 'Local image is not the verified build'
 assert path.read_text() == before, 'Compose file changed during preflight'
 mode = path.stat().st_mode & 0o777
 

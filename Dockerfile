@@ -21,7 +21,7 @@ RUN rm -rf vendor \
     && composer check-platform-reqs --no-dev
 
 FROM php AS runtime
-ARG VERSION=5.2.3-php8.4.28-r0
+ARG VERSION=5.2.3-php8.4.28-r1
 LABEL org.opencontainers.image.title="phpMyAdmin on princeamd PHP 8.4" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.vendor="princeamd" \

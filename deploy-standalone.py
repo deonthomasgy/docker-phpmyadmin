@@ -15,7 +15,11 @@ import urllib.parse
 import urllib.request
 
 image, name = sys.argv[1:3]
-assert image.startswith('princeamd/phpmyadmin:') and '@sha256:' in image
+# A third argument is the image ID of a build moved here with `docker save | docker load`.
+# Such an image has no registry digest, so it is not pulled and its ID is pinned instead.
+expected_id = sys.argv[3] if len(sys.argv) > 3 else None
+assert image.startswith('princeamd/phpmyadmin:')
+assert '@sha256:' in image or (expected_id or '').startswith('sha256:'), 'Give a digest-pinned image or the ID of a loaded image'
 
 def inspect(ref):
     return json.loads(subprocess.check_output(['docker', 'inspect', ref]))[0]
@@ -38,9 +42,11 @@ def api(method, path, body=None):
 old = inspect(name)
 assert old['State']['Running']
 assert not any(k.startswith('com.docker.compose.') or k.startswith('com.docker.swarm.') for k in old['Config'].get('Labels', {}))
-subprocess.run(['docker', 'pull', image], check=True, stdout=subprocess.DEVNULL)
+if '@sha256:' in image:
+    subprocess.run(['docker', 'pull', image], check=True, stdout=subprocess.DEVNULL)
 base_old = inspect(old['Image'])['Config']
 new_image = inspect(image)
+assert expected_id is None or new_image['Id'] == expected_id, 'Local image is not the verified build'
 new_config = copy.deepcopy(new_image['Config'])
 fields = ['Hostname', 'Domainname', 'User', 'ExposedPorts', 'Tty', 'OpenStdin', 'StdinOnce',
     'Cmd', 'Healthcheck', 'Volumes', 'WorkingDir', 'Entrypoint', 'StopTimeout']

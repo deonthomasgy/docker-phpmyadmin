@@ -17,7 +17,7 @@ there is no newer stable upstream application tag that fixes the bundled Twig.
 - Twig 3.11.3 → 3.27.0; Symfony cache 5.4.46 → 5.4.52,
   expression-language 5.4.45 → 5.4.54, process 5.4.47 → 5.4.51;
   sodium_compat 1.23.0 → 1.24.2. Other runtime packages remain locked.
-- Apache → 2.4.71-1~deb13u1, OpenSSL → 3.5.7-1~deb13u3,
+- Apache → 2.4.72-1~deb13u1, OpenSSL → 3.5.7-1~deb13u3,
   PCRE2 → 10.46-1~deb13u3. The build asserts minimum fixed versions.
 - Remove development headers/compiler tools, Node/npm, Composer, Git/SSH/GnuPG,
   Java/pdftk, MariaDB client libraries and Imagick/Ghostscript. phpMyAdmin uses
@@ -154,3 +154,7 @@ dependency versions and source references are retained in the distribution and
 Composer lock. Local Docker build scripts are maintained in this directory.
 
 Apache RCE update (2026-11-13): build `Dockerfile.apache-security` to update the deployed r4 application image to r5 with Debian Apache >= 2.4.71-1~deb13u1. The main Dockerfile enforces the same minimum. HTTP/2 remains disabled. The image passed Apache/PHP configuration checks, compilation of all 270 templates, and a fresh Trivy scan with no CVE-2026-119618 remaining.
+
+Apache RCE update (2026-12-11): build `Dockerfile.apache-security` to update the deployed r0 application image to `5.2.3-php8.4.28-r1` with Debian Apache >= 2.4.72-1~deb13u1 (CVE-2026-137827). The main Dockerfile enforces the same minimum. HTTP/2 remains disabled. The image passed Apache/PHP configuration checks, compilation of all 270 templates, the 16 HTTP checks against a disposable instance, and a fresh Trivy scan with no CVE-2026-137827 and no operating system package with a fix available. `tests/check-scan.py` still fails on nine Composer advisories inherited from r0 (Twig 3.27.0, symfony/expression-language 5.4.54); those need a dependency update and a full rebuild.
+
+r1 is not on Docker Hub: no registry login was available, so it was built once and moved to each host with `docker save | docker load`. Hosts pin the tag without a digest. For such an image, give the deploy scripts the image ID as a third argument; they then skip the pull and refuse any other build: `deploy-compose.py IMAGE CONTAINER sha256:...`. See `apache-rce-deployment-20261211.json`.

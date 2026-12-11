@@ -1,0 +1,15 @@
+{
+  "cve": "CVE-2026-137827",
+  "apache_minimum": "2.4.72-1~deb13u1",
+  "image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r1",
+  "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
+  "built_from": "princeamd/phpmyadmin:5.2.3-php8.4.28-r0@sha256:1ae9e05132deade4afbe4e09d7c2ec5e6c3c26d5c8d2b584f896dc8f43c6298b",
+  "dockerfile": "Dockerfile.apache-security",
+  "apache_rce_remaining": false,
+  "os_findings_with_fixed_versions": 0,
+  "templates_compiled": 270,
+  "http_checks": 16,
+  "http2_enabled": false,
+  "published": false,
+  "source": "https://security-tracker.debian.org/tracker/CVE-2026-137827"
+}
