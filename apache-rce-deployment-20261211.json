@@ -6,7 +6,9 @@
   "image_id": "sha256:5610961715b11f396dd346c43372d6d64899a8b7ecd7e8e5e5402b657d3f982b",
   "previous_image": "princeamd/phpmyadmin:5.2.3-php8.4.28-r0@sha256:1ae9e05132deade4afbe4e09d7c2ec5e6c3c26d5c8d2b584f896dc8f43c6298b",
   "previous_image_id": "sha256:826f35331f330e317520409213c86727284b628f0e49a190d15b2345517358e4",
-  "distribution": "Built once and moved to each host with docker save | docker load. No Docker Hub or registry login was available, so the image has no registry digest: hosts pin the tag and the deploy scripts verified the image ID.",
+  "distribution": "Built once and moved to each host with docker save | docker load, because no Docker Hub or registry login was available during the rollout: hosts pin the tag and the deploy scripts verified the image ID. The same image was pushed to Docker Hub after the rollout.",
+  "docker_hub_digest": "sha256:29fe3695b040cf24f38f9def3f4b82be176f494bf3cc8eac309af5a180dc5795",
+  "docker_hub_pushed_at": "2026-12-11T22:33:01Z",
   "image_archive_sha256": "14da46bd6903d86c937363cb180ff75875ee3e68705ed6f4bac1c1543762b043",
   "canary": "mintage-apps-host-1",
   "deployed_instances": 6,
@@ -81,7 +83,7 @@
     "note": "tests/check-scan.py fails on nine Composer advisories that r0 already carries (twig/twig 3.27.0, fixed in 3.31.1; symfony/expression-language 5.4.54, fixed in 5.4.57). They need a dependency update and a full application rebuild with the upstream tests, which this incremental build does not do."
   },
   "not_done": [
-    "Publish r1 to Docker Hub and pin it by digest",
+    "Pin r1 by digest on the hosts (it is on Docker Hub now; hosts still pin the tag)",
     "Composer dependency update for the nine advisories above",
     "Full rebuild of the main Dockerfile with the 2.4.72 assertion (verify.sh)"
   ],
